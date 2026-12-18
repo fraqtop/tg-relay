@@ -11,7 +11,7 @@ import (
 )
 
 func main() {
-	target, _ := url.Parse("https://telegram.org")
+	target, _ := url.Parse("https://api.telegram.org")
 	proxy := httputil.NewSingleHostReverseProxy(target)
 	proxy.Transport = &http.Transport{
 		TLSHandshakeTimeout:   10 * time.Second,
@@ -29,7 +29,7 @@ func main() {
 
 	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		client := &http.Client{Timeout: 8 * time.Second}
-		resp, err := client.Get("https://telegram.org")
+		resp, err := client.Get("https://api.telegram.org")
 		if err != nil {
 			http.Error(w, fmt.Sprintf("telegram unreachable: %v", err), http.StatusBadGateway)
 			return
